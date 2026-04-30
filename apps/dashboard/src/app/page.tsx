@@ -92,7 +92,7 @@ export default function Dashboard() {
       setSummary(data.summary || null);
       setError(null);
     } catch (err) {
-      setError("Cannot connect to API. Make sure the backend is running.");
+      setError(`Cannot connect to API at ${API_URL}. Make sure backend is running: uvicorn main:app --host 0.0.0.0 --port 8000`);
     } finally {
       setLoading(false);
     }
