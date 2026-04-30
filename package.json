@@ -1,7 +1,7 @@
 {
   "name": "monibot",
   "version": "0.1.0",
-  "description": "AI Department Monitoring Dashboard",
+  "description": "AI Team Monitoring Dashboard — Monitor your AI agents with real-time status, project tracking, budget control, and activity logs.",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -18,8 +18,8 @@
     "monitoring",
     "dashboard",
     "agents",
-    "openclaw",
-    "ai-department"
+    "team",
+    "fleet"
   ],
   "author": "Maatsyah",
   "license": "MIT"

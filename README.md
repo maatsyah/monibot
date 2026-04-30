@@ -1,6 +1,6 @@
 # 🤖 Monibot — AI Team Monitoring Dashboard
 
-**Monitor your AI agents at a glance.** Monibot is a lightweight dashboard for managing AI agent teams with real-time status, project tracking, budget control, and activity logs.
+**One dashboard to rule them all.** Monibot gives you real-time visibility into your entire AI agent fleet — who's online, what they're working on, and how budgets are tracking.
 
 ## 🎯 What is Monibot?
 
