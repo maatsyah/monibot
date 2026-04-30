@@ -1,5 +1,5 @@
 """
-Monibot API — AI Department Monitoring Backend
+Monibot API — AI Team Monitoring Backend
 """
 
 from fastapi import FastAPI, HTTPException
@@ -61,6 +61,39 @@ def init_db():
             timestamp TEXT DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    
+    # Seed demo data if empty
+    c.execute("SELECT COUNT(*) FROM agents")
+    if c.fetchone()[0] == 0:
+        demo_agents = [
+            ("agent-1", "Agent-Alpha", "openclaw", "Social Media & Telegram", "online", "Posting updates", 80, 15.00, 100, datetime.now().isoformat()),
+            ("agent-2", "Agent-Beta", "nanobot", "Coding & Automation", "idle", None, 0, 0, 50, datetime.now().isoformat()),
+            ("agent-3", "Agent-Gamma", "qwenpaw", "Research & Analysis", "offline", None, 0, 0, 75, None),
+        ]
+        c.executemany("""
+            INSERT INTO agents (id, name, platform, specialty, status, current_task, progress, budget_spent, budget_limit, last_seen)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, demo_agents)
+        
+        demo_projects = [
+            ("proj-1", "Website Redesign", "agent-1", 75, "2026-05-15"),
+            ("proj-2", "API Integration", "agent-2", 40, "2026-05-20"),
+        ]
+        c.executemany("""
+            INSERT INTO projects (id, name, assigned_agent, progress, deadline)
+            VALUES (?, ?, ?, ?, ?)
+        """, demo_projects)
+        
+        demo_activities = [
+            ("agent-1", "status:working", "Posting to Twitter"),
+            ("agent-2", "heartbeat:idle", "Task queue empty"),
+            ("agent-1", "task:completed", "Reviewed social media metrics"),
+        ]
+        c.executemany("""
+            INSERT INTO activities (agent_id, action, details, timestamp)
+            VALUES (?, ?, ?, datetime('now', '-' || ? || ' minutes'))
+        """, [(a[0], a[1], a[2], i*10) for i, a in enumerate(demo_activities)])
+    
     conn.commit()
     conn.close()
 

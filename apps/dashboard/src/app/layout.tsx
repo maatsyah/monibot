@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Monibot — AI Department Dashboard",
+  title: "Monibot — AI Team Dashboard",
   description: "Monitor your AI team at a glance",
 };
 

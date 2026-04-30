@@ -132,8 +132,8 @@ export default function Dashboard() {
         {/* Header */}
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">🏢 AI Department</h1>
-            <p className="text-gray-600">Team Lead: Hawa | Director: Hays Lazir</p>
+            <h1 className="text-3xl font-bold text-gray-900">🏢 AI Team</h1>
+            <p className="text-gray-600">Monibot Dashboard</p>
           </div>
           <div className="text-right">
             <div className="text-2xl font-bold text-blue-600">
@@ -260,7 +260,7 @@ export default function Dashboard() {
         </div>
 
         <div className="text-center text-gray-400 text-sm mt-8">
-          Monibot v0.1.0 | AI Department Monitoring | Powered by Hawa
+          Monibot v0.1.0 | AI Team Monitoring Dashboard
         </div>
       </div>
     </div>

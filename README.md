@@ -1,49 +1,51 @@
-# 🤖 Monibot — AI Department Monitoring Dashboard
+# 🤖 Monibot — AI Team Monitoring Dashboard
 
-**Monitor your AI team at a glance.** Monibot is a lightweight dashboard for managing AI agents (Adam, Habib, Huda) with real-time status, project tracking, budget control, and activity logs.
+**Monitor your AI agents at a glance.** Monibot is a lightweight dashboard for managing AI agent teams with real-time status, project tracking, budget control, and activity logs.
 
 ## 🎯 What is Monibot?
 
-Monibot is inspired by [Paperclip AI](https://github.com/paperclipai/paperclip) and [HiClaw](https://github.com/agentscope-ai/hiclaw), but designed to be simpler and more focused on the **Team Lead → Staff** hierarchy model.
+Inspired by [Paperclip AI](https://github.com/paperclipai/paperclip) and [HiClaw](https://github.com/agentscope-ai/hiclaw), Monibot provides a **Team Lead → Staff** hierarchy model where a central AI manager orchestrates and monitors multiple specialized agents.
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  🏢 AI DEPARTMENT DASHBOARD                   Settings │
-│  Director: Hays Lazir | Team Lead: Hawa                  │
+│  🏢 AI TEAM DASHBOARD                         Settings │
 ├─────────────────────────────────────────────────────────┤
 │  ┌─────────────────────────────────────────────────────┐ │
-│  │  TEAM STATUS                                        │ │
-│  │  🤖 ADAM (NanoBot)     ● Online  📊 Idle          │ │
-│  │  📱 HABIB (OpenClaw)   ● Online  📊 Working      │ │
-│  │  🧠 HUDA (QwenPaw)     ● Offline  📊 --          │ │
+│  │  AGENT STATUS                                       │ │
+│  │  🤖 Agent-A    ● Online  📊 Idle                 │ │
+│  │  📱 Agent-B    ● Online  📊 Working             │ │
+│  │  🧠 Agent-C    ● Offline  📊 --                │ │
 │  └─────────────────────────────────────────────────────┘ │
 │  ┌─────────────────────────────────────────────────────┐ │
 │  │  ACTIVE PROJECTS                                    │ │
-│  │  Project: Signage Mahkamah — Habib ●●●○○ — 75%    │ │
+│  │  Project X — Agent-B ●●●○○ — 75% — Due: May 5    │ │
 │  └─────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────┘
 ```
 
-## 👥 AI Department Structure
+## 👥 Architecture
 
-| Role | Name | Platform | Specialty |
-|------|------|----------|-----------|
-| **Director** | Hays Lazir | — | Owner, gives directives |
-| **Team Lead** | Hawa | VPS Hawa | Orchestrates, plans, routes tasks |
-| **Staff** | Adam | NanoBot (VPS Hawa) | Coding, automation |
-| **Staff** | Habib | OpenClaw (VPS Habib) | Telegram, social media, phone |
-| **Staff** | Huda | QwenPaw (TBD) | TBD |
+| Role | Description |
+|------|-------------|
+| **Team Lead** | Central AI manager (e.g. Hermes, OpenClaw) that orchestrates agents |
+| **Agents** | Specialized workers (coding, social media, phone, etc.) |
+
+Each agent sends **heartbeats** to the API, reporting:
+- Status (online/offline/working/idle)
+- Current task
+- Progress %
+- Budget spent
 
 ## ✨ Features
 
-- [x] Real-time staff status (online/offline/working)
+- [x] Real-time agent status (online/offline/working)
 - [x] Task progress per agent
 - [x] Project tracking with deadlines
 - [x] Budget monitoring per agent
 - [x] Activity log
-- [x] Team Lead (Hawa) orchestration role
+- [x] Team Lead orchestration role
 - [x] Mobile-friendly UI
-- [ ] Heartbeat integration (per agent)
+- [ ] Heartbeat client libraries
 - [ ] Alert system
 - [ ] Cost alerts
 - [ ] Historical analytics
@@ -55,10 +57,10 @@ Monibot is inspired by [Paperclip AI](https://github.com/paperclipai/paperclip) 
 │   └── dashboard/        # Next.js frontend
 ├── packages/
 │   ├── api/             # FastAPI backend
-│   └── agents/          # Agent heartbeat clients
+│   └── agents/          # Heartbeat client examples
 ├── docs/                # Documentation
 └── .github/
-    └── workflows/        # CI/CD
+    └── workflows/       # CI/CD
 ```
 
 ## 🚀 Tech Stack
@@ -80,10 +82,31 @@ cd packages/api
 pip install -r requirements.txt
 uvicorn main:app --reload
 
-# Setup frontend
+# Setup frontend (new terminal)
 cd apps/dashboard
 npm install
 npm run dev
+```
+
+Open http://localhost:3000
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/agents` | List all agents |
+| POST | `/agents/{id}/heartbeat` | Agent heartbeat |
+| GET | `/projects` | List all projects |
+| POST | `/projects` | Create project |
+| GET | `/activities` | Activity log |
+| GET | `/summary` | Dashboard summary |
+
+### Heartbeat Example
+
+```bash
+curl -X POST http://localhost:8000/agents/agent-1/heartbeat \
+  -H "Content-Type: application/json" \
+  -d '{"status": "working", "current_task": "Building API", "progress": 75, "budget_spent": 12.50}'
 ```
 
 ## 🤝 Contributing
@@ -96,4 +119,4 @@ MIT — see [LICENSE](LICENSE)
 
 ---
 
-**Built with ❤️ for AI Department Operations**
+**Built with ❤️ for AI Team Operations**
