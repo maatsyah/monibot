@@ -1,0 +1,26 @@
+{
+  "name": "monibot",
+  "version": "0.1.0",
+  "description": "AI Department Monitoring Dashboard",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/dashboard",
+    "api": "npm run dev --workspace=packages/api",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces"
+  },
+  "keywords": [
+    "ai",
+    "monitoring",
+    "dashboard",
+    "agents",
+    "openclaw",
+    "ai-department"
+  ],
+  "author": "Maatsyah",
+  "license": "MIT"
+}
