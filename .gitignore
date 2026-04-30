@@ -34,6 +34,9 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
+# Next.js
+next-env.d.ts
+
 # Uvicorn/Python
 __pycache__/
 *.py[cod]
